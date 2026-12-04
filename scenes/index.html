@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LevelUp Broadcast Scenes</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"Segoe UI",Arial,sans-serif;color:white;background:transparent}
+body.full{background:radial-gradient(ellipse at 15% 18%,#144f91 0,transparent 42%),radial-gradient(ellipse at 85% 80%,#257e2d 0,transparent 42%),linear-gradient(135deg,#050f29,#0a2452 55%,#061728)}
+body.full:before{content:"";position:absolute;inset:3.2%;border:2px solid #76bfff5c;border-radius:2vw;pointer-events:none}
+body.full:after{content:"";position:absolute;top:3.2%;left:8%;right:8%;height:.7%;border-radius:1vw;background:linear-gradient(90deg,#00a7ff,#a4f400 70%,#ff8927);box-shadow:0 0 2vw #24c6ff}
+.full-screen{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:5%;text-align:center;flex-direction:column}
+body.full .full-screen{display:flex}
+.logo{display:block;width:min(39vw,660px);max-height:25vh;object-fit:contain;filter:drop-shadow(0 0 1.7vw #3ba9ff66);margin-bottom:2vh}
+.eyebrow{font-size:clamp(16px,2vw,42px);font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#adf64d}
+h1{font-size:clamp(48px,7vw,138px);font-weight:950;line-height:1.04;letter-spacing:-.045em;text-transform:uppercase;margin:2.5vh 0 1vh;text-shadow:0 .4vw 1vw #010b25}
+h1 em{font-style:normal;color:#b6ff14}.subtitle{font-size:clamp(17px,2vw,42px);font-weight:650;color:#e3effc;max-width:40em}
+.pill{display:inline-block;margin-top:4vh;padding:.65em 1.5em;border:2px solid #ffad4f;border-radius:99px;background:linear-gradient(100deg,#f67c16,#a7420c);font-size:clamp(16px,1.55vw,34px);font-weight:800;letter-spacing:.07em}
+footer{position:absolute;bottom:5%;left:5%;right:5%;display:flex;justify-content:space-between;gap:3vw;font-size:clamp(13px,1.18vw,25px);font-weight:650;color:#d3e8fc}
+footer strong{color:#b6ff14}
+#futsal{display:none;position:absolute;left:2.5%;right:2.5%;bottom:5%;min-height:15%;filter:drop-shadow(0 .4vw .7vw #00112fbd)}
+body.futsal #futsal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1vw;align-items:center}
+.futsal-main{min-width:0;display:flex;align-items:center;gap:1.8vw;padding:1.2% 2%;border:2px solid #38bbff;border-left:1.4vw solid #a1ed28;border-radius:1.1vw;background:linear-gradient(100deg,#071b49f5,#1250a1ed 62%,#07265cf0)}
+.iconball{font-size:clamp(28px,3.3vw,70px)}.futsal-text{min-width:0}
+.futsal-sport{font-size:clamp(13px,1.2vw,26px);color:#b7fd4a;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.futsal-heading{font-size:clamp(24px,3.1vw,68px);font-weight:950;font-style:italic;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.035em}
+.futsal-side{font-size:clamp(16px,1.35vw,30px);font-weight:900;background:linear-gradient(125deg,#ff9e3a,#ed6812);border:2px solid #ffd18c;border-radius:.8vw;padding:1em 1.4em;max-width:25vw;text-align:center}
+body.preview.futsal{background:linear-gradient(135deg,#05101e,#123459,#071321)}
+body.preview.futsal:before{content:"TRANSPARENT OVERLAY PREVIEW • REMOVE preview=1 IN OBS";position:absolute;top:5%;left:5%;font-size:clamp(14px,1.5vw,30px);color:#b4dbfc}
+@media(max-width:700px){footer{flex-direction:column;align-items:center;gap:.3em}.futsal-side{display:none}body.futsal #futsal{grid-template-columns:1fr}}
+</style></head>
+<body>
+<section class="full-screen" aria-label="LevelUp holding screen">
+<img class="logo" src="../g/assets/logo.png" alt="LevelUp Sports and Athletics Club official logo">
+<div class="eyebrow" id="eyebrow">LevelUp Sports & Athletics Club</div>
+<h1 id="headline">STARTING <em>SOON</em></h1>
+<div class="subtitle" id="subtitle">The action begins shortly.</div>
+<div class="pill" id="pill">TRAIN • PLAY • COMPETE</div>
+<footer><span>701 E Pulaski Hwy • Elkton, MD 21921</span><span><strong>levelupsports.us</strong> &nbsp; • &nbsp; @LevelUpSportsAthleticsClub</span></footer>
+</section>
+<section id="futsal" aria-label="Football and futsal broadcast lower third">
+<div class="futsal-main"><div class="iconball" aria-hidden="true">⚽</div><div class="futsal-text"><div class="futsal-sport" id="sportline">LEVELUP INDOOR FOOTBALL / FUTSAL</div><div class="futsal-heading" id="fixture">LIVE FROM ELKTON, MD</div></div></div>
+<div class="futsal-side" id="side">TRAIN • PLAY • COMPETE</div>
+</section>
+<script>
+'use strict';
+const qs=new URLSearchParams(location.search);
+const scene=qs.get('scene')||'starting';
+const fullSet=new Set(['starting','break','closing']);
+document.body.className=fullSet.has(scene)?'full':'futsal';
+if(scene==='futsal'&&qs.get('preview')==='1')document.body.classList.add('preview');
+const safe=(name,fallback,max=100)=>(qs.get(name)||fallback).slice(0,max);
+const set=(id,val)=>document.getElementById(id).textContent=val;
+const headline=document.getElementById('headline');
+if(scene==='starting'){
+ set('eyebrow','LEVELUP SPORTS & ATHLETICS CLUB');
+ headline.innerHTML='STARTING <em>SOON</em>';
+ set('subtitle',safe('title','Your LevelUp live event begins shortly'));
+ set('pill',safe('note','THANK YOU FOR JOINING US'));
+}else if(scene==='break'){
+ set('eyebrow','LEVELUP LIVE BROADCAST');
+ headline.innerHTML='SHORT <em>BREAK</em>';
+ set('subtitle',safe('title','We will be back shortly'));
+ set('pill',safe('note','PLEASE STAY TUNED'));
+}else if(scene==='closing'){
+ set('eyebrow','LEVELUP SPORTS & ATHLETICS CLUB');
+ headline.innerHTML='THANK <em>YOU!</em>';
+ set('subtitle',safe('title','Thanks for watching. See you at LevelUp!'));
+ set('pill',safe('note','SUBSCRIBE FOR UPCOMING EVENTS'));
+}else if(scene==='futsal'){
+ set('sportline',safe('sport','LEVELUP INDOOR FOOTBALL / FUTSAL'));
+ set('fixture',safe('title','LIVE FROM ELKTON, MD'));
+ set('side',safe('note','TRAIN • PLAY • COMPETE',45));
+}else{
+ document.body.className='full';headline.innerHTML='STARTING <em>SOON</em>';set('subtitle','LevelUp live broadcast');
+}
+</script></body></html>
