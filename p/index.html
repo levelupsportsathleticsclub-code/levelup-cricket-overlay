@@ -9,7 +9,7 @@
 const aliases = new Map(Object.entries({
   pb:'open-play-pickleball',ph:'pickleball-happy-hours',vb:'open-play-volleyball',
   bd:'open-play-badminton',vt:'volleyball-training',bt:'badminton-training',
-  vc:'volleyball-clinics',ct:'indoor-cricket-tournament',bc:'box-cricket',ft:'indoor-futsal'
+  vc:'volleyball-clinics',av:'atlas-volleyball-training',ct:'indoor-cricket-tournament',bc:'box-cricket',ft:'indoor-futsal'
 }));
 const key = new URLSearchParams(location.search).keys().next().value;
 if (aliases.has(key)) location.replace('../promos/?sport=' + aliases.get(key));
