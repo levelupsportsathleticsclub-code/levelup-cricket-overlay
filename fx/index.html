@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LevelUp Broadcast FX</title>
+<link rel="stylesheet" href="fx.css">
+<body class="preview" data-effect="wicket">
+<main>
+<header><p>LEVELUP SPORTS · CRICKET</p><h1>Broadcast FX</h1></header>
+<nav aria-label="Celebration">
+<button type="button" data-choice="wicket" aria-pressed="true">Wicket</button>
+<button type="button" data-choice="six" aria-pressed="false">Super Six</button>
+<button type="button" data-choice="catch" aria-pressed="false">Awesome Catch</button>
+<button type="button" data-choice="win" aria-pressed="false">Congratulations on the Win</button>
+</nav>
+<div class="monitor" id="monitor" data-backdrop="court">
+<canvas id="stage" width="1920" height="1080" aria-label="Celebration preview"></canvas>
+</div>
+<div class="controls">
+<button type="button" id="replay" class="primary">Replay</button>
+<label>Timeline <input type="range" id="scrub" min="0" value="0" step=".01"></label>
+<output id="time">0.0 s</output>
+<label>Backdrop <select id="backdrop">
+<option value="court">Court contrast</option><option value="dark">Midnight</option><option value="alpha">Transparency grid</option>
+</select></label>
+</div>
+<div class="source-link"><label for="obs-url">OBS Browser Source URL</label><input id="obs-url" type="url" readonly><button type="button" id="copy">Copy</button></div>
+<p class="status" id="status" role="status"></p>
+</main>
+<script src="engine.js" defer></script>
+<script src="preview.js" defer></script>
+</body>
+</html>
