@@ -137,5 +137,12 @@ body.preview{background:linear-gradient(165deg,#08102a,#143f62 60%,#15284d)}
 const params=new URLSearchParams(location.search);
 const allowed=new Set(['wicket','six','catch','win']);
 document.body.dataset.m=allowed.has(params.get('m'))?params.get('m'):'wicket';
-if(params.get('preview')==='1')document.body.classList.add('preview');
+if(params.get('preview')==='1'){
+  document.body.classList.add('preview');
+  const replay=document.createElement('button');
+  replay.textContent='↻ Replay animation';
+  replay.style.cssText='position:fixed;right:18px;top:16px;z-index:30;background:#123b82;color:white;border:2px solid #f4c455;border-radius:10px;padding:12px 20px;font:bold 18px Arial;cursor:pointer';
+  replay.onclick=()=>location.reload();
+  document.body.appendChild(replay);
+}
 </script></body></html>
