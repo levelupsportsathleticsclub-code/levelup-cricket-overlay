@@ -11,7 +11,9 @@
     wicket: { duration: 4.7, titleAt: 1.28, strike: 1.02, assets: ['stumps'] },
     six: { duration: 5.1, titleAt: 1.48, strike: 1.21, assets: [] },
     catch: { duration: 5.7, titleAt: 2.85, strike: 1.70, assets: ['launch', 'dive'] },
-    win: { duration: 6.2, titleAt: 1.44, strike: 1.12, assets: ['trophy'] }
+    win: { duration: 6.2, titleAt: 1.44, strike: 1.12, assets: ['trophy'] },
+    'run-out': { duration: 5.4, titleAt: 2.12, strike: 1.52, assets: ['stumps', 'runner', 'lunge'] },
+    duck: { duration: 5.8, titleAt: 1.49, strike: .81, assets: ['duck', 'sob'] }
   };
   const colors = ['#e2fbff', '#4ccfff', '#288cff', '#fff3c4', '#ffc35f', '#ba742e'];
   const images = new Map();
@@ -333,20 +335,20 @@
     });
   }
 
-  function stumps(t, image, strike) {
+  function stumps(t, image, strike, x = 983, y = 480, size = 1) {
     const age = Math.max(0, t - strike);
-    const width = 184;
+    const width = 184 * size;
     const cell = image.width / 3;
     const height = width * image.height / image.width;
-    const fade = range(t, 0, .23, 1.36, 2.22);
+    const fade = range(t, 0, .23, strike + .34, strike + 1.20);
     for (let i = 0; i < 3; i++) {
       const side = i - 1;
-      layer(983 + side * 59 + side * age * 258 - age * 46, 480 - 154 * Math.sin(Math.min(age, .8)*2.2) + age*age*185,
+      layer(x + side * 59 * size + side * age * 258 - age * 46, y - 154 * Math.sin(Math.min(age, .8)*2.2) + age*age*185,
         1, fade, () => ctx.drawImage(image, i * cell, 0, cell, image.height, -width/6, -height/2, width/3, height),
         age * (side*4.4 + 1.3));
     }
     for (const side of [-1, 1]) {
-      layer(983 + side*(30 + 313*age), 480 - height*.49 - 388*age + 305*age*age, 1, fade, () => {
+      layer(x + side*(30 * size + 313*age), y - height*.49 - 388*age + 305*age*age, size, fade, () => {
         polygon([[-30,-7], [25,-7], [31,-3], [31,5], [-29,5]], metal(ctx, -7, 5), '#a65b2a', 2);
       }, side * age * 7);
     }
@@ -452,10 +454,113 @@
     });
   }
 
+  function runOut(t, art, effect) {
+    const strike = effect.strike;
+    const crossing = 1108;
+    const wicketX = 1271;
+    const wicketY = 503;
+    const dash = progress(t, .02, strike);
+    const reach = enter(t, .89, 1.30);
+    const slide = sweep(t, strike, 2.08);
+    const live = range(t, .07, .39, 2.03, 2.8);
+    const batTip = -30 + 1091 * dash + 123 * slide;
+    const footline = 659;
+    const bodyBounce = 13 * Math.sin(t * 19) * (1 - reach);
+    halo(972, 494, 710, 296, live * .86, '18,101,255');
+    layer(crossing, footline, 1, live, () => {
+      const paint = gradient(ctx, -730, 12, 492, 3, [
+        [0, '#10305700'], [.28, '#16447763'], [.68, '#0c255fba'], [1, '#10305700']
+      ]);
+      polygon([[-770, 45], [-530, -25], [465, -25], [569, 45]], paint);
+      polygon([[-123, 49], [37,-36], [45,-36], [-113,49]], '#b2edff', '#49a6f2', 2);
+      polygon([[143, 49], [249,-36], [254,-36], [149,49]], '#4c9fcb90');
+    });
+    stumps(t, art.stumps, strike, wicketX, 548, .54);
+    sprite(art.runner, batTip, footline + bodyBounce, 524, live * (1 - reach), .008, .99, .97);
+    sprite(art.lunge, batTip, footline + 6, 590, live * reach, .014, .99, .97);
+    if (t <= strike) {
+      flight(t, .39, strike, p => [1995 - 724*p, 259 + 114*p + 130*p*p], 25, enter(t, .39, .68));
+    } else {
+      flight(t, strike, 1.88, p => [wicketX - 338*p, wicketY + 60*p + 180*p*p], 22, 1 - enter(t, 1.58, 1.88));
+    }
+    shock(t - strike, wicketX, wicketY, .90);
+    const p = progress(t, effect.titleAt, effect.titleAt + .54);
+    layer(960, 464 + (1 - p) * 54, .84 + .16 * out(p), p, () => {
+      plate(584, 118, p, true);
+      title('EXCELLENT RUN OUT!', 0, 13, 148, 1110);
+      beam(430 * Math.cos(t * 2.45), -104, 211, .72);
+    });
+  }
+
+  function drop(x, y, scale, alpha, turn) {
+    layer(x, y, scale, alpha, () => {
+      const water = gradient(ctx, -17, -8, 18, 14, [
+        [0, '#eaffff'], [.25, '#88e5ff'], [.68, '#2588ef'], [1, '#061d76']
+      ]);
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.bezierCurveTo(8, -13, 16, -1, 16, 8);
+      ctx.bezierCurveTo(16, 28, -16, 28, -16, 8);
+      ctx.bezierCurveTo(-16, -1, -8, -13, 0, -28);
+      ctx.closePath();
+      ctx.fillStyle = water;
+      ctx.fill();
+      ctx.strokeStyle = '#aff2ff';
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+      polygon([[-8, 9], [-5, -2], [-2, -4], [-3, 11]], '#f6ffffcc');
+    }, turn);
+  }
+
+  function tears(t, x, y, width, height, opacity, start) {
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 14; i++) {
+        const birth = start + i * .115;
+        const age = t - birth;
+        if (age <= 0 || age >= .87) continue;
+        const stagger = i % 3;
+        const dx = side * (width*.15 + age*(190 + 49 * stagger));
+        const dy = -height*.22 - (210 - 21*stagger)*age + 455*age*age;
+        drop(x + 24 + dx, y + dy, (1.05 - age*.62) * (.73 + .16*stagger),
+          opacity * Math.min(1, age * 20) * (1 - enter(age, .48, .87)), side * age * 3.6);
+      }
+    }
+  }
+
+  function duck(t, art, effect) {
+    const arrival = sweep(t, .03, .85);
+    const lift = Math.max(0, t - effect.strike);
+    const wobble = Math.sin(lift * 15) * (1 - enter(t, 4.25, 5.20));
+    const sob = Math.max(range(t, .94, 1.02, 1.67, 1.77), range(t, 2.14, 2.22, 3.24, 3.40));
+    const alpha = enter(t, .04, .44);
+    const x = 960 + wobble * 10;
+    const y = 345 - 281 * (1 - arrival) - Math.abs(wobble) * 11;
+    const width = 310 + wobble * 7;
+    const height = width * art.duck.height / art.duck.width;
+    halo(960, 345, 548, 356, alpha * .78, '17,96,240');
+    layer(960, 402, 1, alpha * arrival, () => {
+      orbit(t + .8, 418, -.10, .64);
+      beam(0, 72, 384, .32, '255,206,106');
+    });
+    shock(t - .80, 960, 501, .48, true);
+    sprite(art.duck, x, y, width, alpha * (1 - sob), wobble * .043);
+    sprite(art.sob, x, y, width, alpha * sob, wobble * .043);
+    tears(t, x, y, width, height, alpha, .96);
+    tears(t, x, y, width, height, alpha, 2.18);
+    const p = progress(t, effect.titleAt, effect.titleAt + .45);
+    layer(960, 635 + (1 - p) * 47, .81 + .19 * out(p), p, () => {
+      plate(402, 122, p, false);
+      title('DUCK!', 0, -19, 164, 725);
+      title('0 RUNS', 0, 74, 69, 395);
+      beam(293 * Math.cos(t * 2.25), -104, 152, .72);
+    });
+  }
+
+
   let generation = 0;
   let frame = 0;
   let current = null;
-  const renderers = { wicket, six: (t, art, e) => six(t, e), catch: catchPlay, win };
+  const renderers = { wicket, six: (t, art, e) => six(t, e), catch: catchPlay, win, 'run-out': runOut, duck };
   const preview = document.body.classList.contains('preview');
 
   function render(time) {
@@ -494,6 +599,8 @@
       if (id === 'six') { titleImage('6', 615, 560); titleImage('SUPER SIX!', 132, 782); }
       if (id === 'catch') titleImage('AWESOME CATCH!', 146, 1094);
       if (id === 'win') { titleImage('CONGRATULATIONS', 115, 1151); titleImage('ON THE WIN!', 87, 682); }
+      if (id === 'run-out') titleImage('EXCELLENT RUN OUT!', 148, 1110);
+      if (id === 'duck') { titleImage('DUCK!', 164, 725); titleImage('0 RUNS', 69, 395); }
       canvas.dataset.state = 'playing';
       let start;
       const tick = now => {
