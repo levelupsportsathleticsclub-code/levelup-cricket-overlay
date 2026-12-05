@@ -18,6 +18,10 @@ const params=new URLSearchParams(location.search);
 const permitted=['wicket','six','catch','win'];
 const type=permitted.includes(params.get('m'))?params.get('m'):'wicket';
 const preview=params.get('preview')==='1';
+const adjustable=(name,def,min,max)=>{const n=Number(params.get(name));return params.has(name)&&Number.isFinite(n)?Math.max(min,Math.min(max,n)):def};
+const TITLE_SCALE=adjustable('ts',1.16,.75,1.55);
+const TITLE_Y=adjustable('ty',404,300,565);
+const TITLE_PALETTE=params.get('color')==='white'?'white':'gold';
 if(preview)document.body.classList.add('preview');
 const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');
 const W=1920,H=1080,cy=410;
@@ -141,59 +145,62 @@ function royalTreatment(t){
  royalWings(t);chromeShield(t);royalSparks(t);royalTopBottomBars(t);
 }
 
-function sixHero(t){
- const p=ease(clamp((t-1.9)/.6)),fade=clamp((duration/1000-t)/.55);
- if(!p||!fade)return;
- ctx.save();ctx.globalAlpha=p*fade;ctx.translate(960,390);ctx.scale(.35+.65*p,.35+.65*p);
- const metallic=ctx.createLinearGradient(-100,-220,100,180);
- metallic.addColorStop(0,'#fffef2');metallic.addColorStop(.13,'#fff1a0');metallic.addColorStop(.32,'#eebd43');metallic.addColorStop(.49,'#fffde1');metallic.addColorStop(.52,'#f4b32a');metallic.addColorStop(.8,'#b46b07');metallic.addColorStop(1,'#f9d36c');
- ctx.font='italic 1000 445px Impact,"Arial Black",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
- glow('#ffbc22',68);ctx.lineWidth=49;ctx.strokeStyle='#e19b19';ctx.strokeText('6',0,-8);clearGlow();
- for(let depth=20;depth>=0;depth-=2){ctx.lineWidth=34;ctx.strokeStyle=depth%4===0?'#061f59':'#12458b';ctx.strokeText('6',depth*.40,depth*.45-8)}
- ctx.lineWidth=16;ctx.strokeStyle='#fff7b8';ctx.strokeText('6',0,-8);
- ctx.fillStyle=metallic;ctx.fillText('6',0,-8);
- const txt='SUPER SIX!';
- ctx.font='italic 1000 115px Impact,"Arial Black",sans-serif';
- const y=222;
- glow('#159eff',28);ctx.lineWidth=29;ctx.strokeStyle='#071832';ctx.strokeText(txt,0,y);clearGlow();
- ctx.lineWidth=10;ctx.strokeStyle='#efaf35';ctx.strokeText(txt,0,y);
- const g=ctx.createLinearGradient(0,y-85,0,y+75);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#c4e9ff');g.addColorStop(.44,'#fff6c4');g.addColorStop(1,'#ef9b19');
- ctx.fillStyle=g;ctx.fillText(txt,0,y);
- ctx.restore();
-}
 
-function royalTitle(t,top,bottom){
- const p=ease(clamp((t-2.0)/.52));
- const alpha=p*clamp((duration/1000-t)/.55);
- if(!alpha)return;
- ctx.save();ctx.globalAlpha=alpha;ctx.translate(960,411);
- const scale=.75+.25*p;ctx.scale(scale,scale);
- const lines=bottom?[[top,-68,112],[bottom,81,157]]:[[top,17,165]];
- for(const [txt,dy,originalSize] of lines){
-   let sz=originalSize;
-   ctx.font='italic 1000 '+sz+'px Impact,"Arial Black",sans-serif';
-   // Automatically fit long victory headlines within the shield and wings.
-   const maxWidth=bottom? (txt.length>13?990:920):850;
-   let measured=ctx.measureText(txt).width;
-   if(measured>maxWidth)sz*=maxWidth/measured;
-   ctx.font='italic 1000 '+sz+'px Impact,"Arial Black",sans-serif';
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-   glow('#36c4ff',29);ctx.lineWidth=30;ctx.strokeStyle='#07112c';ctx.strokeText(txt,0,dy);clearGlow();
-   ctx.lineWidth=13;ctx.strokeStyle='#b27721';ctx.strokeText(txt,0,dy);
-   ctx.lineWidth=5;ctx.strokeStyle='#fff1b6';ctx.strokeText(txt,0,dy);
-   const fill=ctx.createLinearGradient(0,dy-sz*.65,0,dy+sz*.7);
-   fill.addColorStop(0,'#ffffff');fill.addColorStop(.31,'#dbecff');
-   fill.addColorStop(.48,'#619bc2');fill.addColorStop(.51,'#fff1b7');
-   fill.addColorStop(.74,'#ffc642');fill.addColorStop(1,'#a35a0d');
-   ctx.fillStyle=fill;ctx.fillText(txt,0,dy);
-   ctx.save();ctx.globalCompositeOperation='screen';
-   const xx=lerp(-530,530,clamp((t-2.2)/.55));
-   ctx.beginPath();ctx.rect(xx-27,dy-sz*.6,54,sz*1.2);ctx.clip();
-   ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText(txt,0,dy);
-   ctx.restore();
- }
- ctx.restore();
+function titleText(t,lines,heroSix=false){
+  const p=ease(clamp((t-1.99)/.55));
+  const alpha=p*clamp((duration/1000-t)/.55);
+  if(alpha<=0)return;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.translate(960,TITLE_Y);
+  const bounce=.72+.28*p+.04*Math.sin(p*Math.PI*3)*(1-p);
+  ctx.scale(bounce,bounce);
+  // High contrast on green flooring and bright court lighting.
+  const drawLine=(value,y,requested,maxWidth)=>{
+    ctx.save();
+    let size=requested*TITLE_SCALE;
+    const font=n=>'italic 900 '+n+'px Impact,"Arial Black","Liberation Sans",sans-serif';
+    ctx.font=font(size);
+    const measured=ctx.measureText(value).width;
+    if(measured>maxWidth)size*=maxWidth/measured;
+    ctx.font=font(size);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+    const grad=ctx.createLinearGradient(0,y-size*.65,0,y+size*.65);
+    if(TITLE_PALETTE==='white'){
+      grad.addColorStop(0,'#ffffff');grad.addColorStop(.38,'#eefbff');
+      grad.addColorStop(.55,'#9ae0ff');grad.addColorStop(1,'#40a7ed');
+    }else{
+      grad.addColorStop(0,'#ffffff');grad.addColorStop(.25,'#fff7d6');
+      grad.addColorStop(.45,'#ffdf57');grad.addColorStop(.75,'#ffae18');grad.addColorStop(1,'#b85f00');
+    }
+    glow('#003a95',42);
+    ctx.lineWidth=39;ctx.strokeStyle='#02122d';ctx.strokeText(value,0,y);
+    clearGlow();
+    ctx.lineWidth=24;ctx.strokeStyle='#0b328c';ctx.strokeText(value,0,y);
+    ctx.lineWidth=11;ctx.strokeStyle='#ffcb4c';ctx.strokeText(value,0,y);
+    ctx.lineWidth=3;ctx.strokeStyle='#ffffff';ctx.strokeText(value,0,y);
+    ctx.fillStyle=grad;ctx.fillText(value,0,y);
+    const sweep=lerp(-650,650,clamp((t-2.25)/.62));
+    ctx.save();ctx.globalCompositeOperation='screen';
+    ctx.beginPath();ctx.rect(sweep-26,y-size*.7,52,size*1.4);ctx.clip();
+    ctx.fillStyle='#ffffff';ctx.fillText(value,0,y);
+    ctx.restore();ctx.restore();
+  };
+  if(heroSix){
+    drawLine('6',-73,370,470);
+    drawLine('SUPER SIX!',175,105,920);
+  }else if(lines.length===1){
+    drawLine(lines[0],10,180,900);
+  }else if(lines[0]==='CONGRATULATIONS'){
+    drawLine(lines[0],-82,108,1060);
+    drawLine(lines[1],78,135,980);
+  }else{
+    drawLine(lines[0],-83,154,950);
+    drawLine(lines[1],83,173,950);
+  }
+  ctx.restore();
 }
+function sixHero(t){titleText(t,[],true)}
+function royalTitle(t,top,bottom){titleText(t,bottom?[top,bottom]:[top],false)}
 function draw(now){const t=(now-started)/1000;ctx.clearRect(0,0,W,H);if(t>=duration/1000){ended=true;return;}stage(t);royalTreatment(t);if(type==='wicket')wicket(t);else if(type==='six')six(t);else if(type==='catch')caught(t);else win(t);raf=requestAnimationFrame(draw)}
 function restart(){cancelAnimationFrame(raf);started=performance.now();ended=false;raf=requestAnimationFrame(draw)}
 document.getElementById('replay').onclick=restart;
