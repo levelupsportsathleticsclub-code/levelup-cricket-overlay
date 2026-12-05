@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>LevelUp Animated Cricket Moments</title><style>html,body{margin:0;background:transparent}</style>
+<script>
+const choices={w:'wicket',s:'six',c:'catch',v:'win'};
+const query=new URLSearchParams(location.search);
+const key=[...query.keys()][0]||'w';
+const m=choices[key]||'wicket';
+location.replace('../moments/?m='+m);
+</script></html>
