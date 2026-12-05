@@ -1,18 +1,49 @@
 (() => {
+  'use strict';
+
   const byId = id => document.getElementById(id);
   const player = window.levelUpFX;
+  const catalog = window.levelUpCatalog;
+  const picker = byId('sport');
+  const choices = byId('choices');
   const scrub = byId('scrub');
   const status = byId('status');
   const url = byId('obs-url');
-  const choices = [...document.querySelectorAll('[data-choice]')];
   let selected = 'wicket';
   let attempt = 0;
 
-  async function select(id) {
+  for (const [key, name] of Object.entries(catalog.sports)) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = name;
+    picker.append(option);
+  }
+
+  function showChoices(sport) {
+    picker.value = sport;
+    const entries = Object.values(catalog.events).filter(effect => effect.sport === sport);
+    choices.replaceChildren(...entries.map(effect => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.choice = effect.id;
+      button.textContent = effect.name;
+      button.setAttribute('aria-pressed', String(effect.id === selected));
+      button.addEventListener('click', () => select(effect.id, true));
+      return button;
+    }));
+    return entries[0].id;
+  }
+
+  async function select(id, link = false) {
     selected = id;
+    if (link) {
+      const address = new URL(location.href);
+      address.searchParams.set('effect', id);
+      history.replaceState(null, '', address);
+    }
+    [...choices.children].forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === id)));
     const request = ++attempt;
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === id)));
-    url.value = new URL(id + '/', location.href).href;
+    url.value = new URL(catalog.sourcePath(id), location.href).href;
     scrub.disabled = true;
     status.textContent = 'Loading artwork…';
     const ok = await player.play(id);
@@ -22,12 +53,7 @@
     scrub.disabled = !ok;
   }
 
-  choices.forEach(button => button.addEventListener('click', () => {
-    const address = new URL(location.href);
-    address.searchParams.set('effect', button.dataset.choice);
-    history.replaceState(null, '', address);
-    select(button.dataset.choice);
-  }));
+  picker.addEventListener('change', () => select(showChoices(picker.value), true));
   byId('replay').addEventListener('click', () => select(selected));
   scrub.addEventListener('input', () => player.seek(Number(scrub.value)));
   byId('backdrop').addEventListener('change', event => {
@@ -47,5 +73,7 @@
     byId('time').value = event.detail.toFixed(1) + ' s';
   });
   const requested = new URLSearchParams(location.search).get('effect');
-  select(Object.hasOwn(player.effects, requested) ? requested : 'wicket');
+  const initial = Object.hasOwn(catalog.events, requested) ? catalog.events[requested] : catalog.events.wicket;
+  showChoices(initial.sport);
+  select(initial.id);
 })();

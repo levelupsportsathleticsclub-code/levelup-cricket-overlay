@@ -21,3 +21,4 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 #time { min-width: 4em; font-variant-numeric: tabular-nums; color: #9db1d0; }
 #obs-url { flex: 1; min-width: min(70vw, 330px); }
 .status { min-height: 1.4em; color: #acd9f4; }
+a { color: #86dcff; }

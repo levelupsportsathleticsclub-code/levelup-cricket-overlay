@@ -15,6 +15,8 @@
     'run-out': { duration: 5.4, titleAt: 2.12, strike: 1.52, assets: ['stumps', 'runner', 'lunge'] },
     duck: { duration: 5.8, titleAt: 1.49, strike: .81, assets: ['duck', 'sob'] }
   };
+  const extension = window.levelUpSports;
+  if (extension) Object.assign(effects, extension.definitions);
   const colors = ['#e2fbff', '#4ccfff', '#288cff', '#fff3c4', '#ffc35f', '#ba742e'];
   const images = new Map();
   const titles = new Map();
@@ -561,6 +563,11 @@
   let frame = 0;
   let current = null;
   const renderers = { wicket, six: (t, art, e) => six(t, e), catch: catchPlay, win, 'run-out': runOut, duck };
+  if (extension) {
+    const sportsRender = extension.makeRenderer({ ctx, gradient, layer, halo, polygon, ellipse, beam, sprite, title, plate, orbit, branch, shock,
+      clamp, progress, mix, enter, range, sweep, out });
+    for (const id of Object.keys(extension.definitions)) renderers[id] = sportsRender;
+  }
   const preview = document.body.classList.contains('preview');
 
   function render(time) {
@@ -629,5 +636,9 @@
   }
 
   window.levelUpFX = { play, seek, stop, effects };
-  if (!preview) play(document.body.dataset.effect);
+  if (!preview) {
+    const id = document.body.dataset.effect || new URLSearchParams(location.search).get('effect');
+    if (Object.hasOwn(effects, id)) play(id);
+    else stop();
+  }
 })();

@@ -1,6 +1,8 @@
-# LevelUp Broadcast FX · Cricket Phase 1
+# LevelUp Broadcast FX
 
 [Open the animation preview](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/). Select a celebration, replay it, or scrub to a specific frame on the court, midnight, or transparency backdrop. The court is a contrast test for the colors and approximate court lighting.
+
+## Cricket sources
 
 | FX | OBS Browser Source URL | Playback |
 | --- | --- | ---: |
@@ -35,4 +37,38 @@ The effects play at a 1920 × 1080 logical resolution using a self-contained 2D 
 The fielder is a photo-style pose composite. Fully articulated body and hand motion, realistic camera movement, professionally rendered volumetric lighting and optional sound design would require a dedicated VFX pass. Browser playback is frame-rate independent and designed to end transparent. Reserve performance sign-off for the production OBS computer and scene.
 
 The existing `/moments/` and `/m/` links remain available alongside Phase 1.
+
+
+## Multisport library
+
+Open the [Broadcast FX library](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/) and choose a sport, then a celebration. The preview plays immediately, with playback, scrubbing, backdrop and URL copy controls. Use the copied source URL in OBS. Sport and effect links stay stable. Use the existing six Cricket Browser Source URLs with the same show/hide workflow.
+
+| Phase | Sport | Celebrations |
+| --- | --- | --- |
+| 2 | Volleyball | Monster Smash, Ace Serve, Incredible Block, Epic Rally, Match Point, Victory Celebration |
+| 2 | Pickleball | Perfect Dink, Epic Rally, Amazing Shot, Match Point, Game Winner, Champions |
+| 3 | Futsal | GOOOAL!, Amazing Save, Hat-Trick, Penalty Winner, Player of the Match, Victory Celebration |
+| 3 | Badminton | Power Smash, Ace, Incredible Rally, Match Point, Tournament Champion |
+| 3 | Baseball / Softball | Home Run, Strikeout, Amazing Catch, Grand Slam, Game Winner |
+
+These effects use separate ball and equipment trajectories, realistic action cutouts, and LevelUp's sapphire, cyan and gold titles. Playback is transparent, silent and frame-rate independent. For a 60 FPS production scene, use 60 FPS on the Browser Source if the OBS workstation has enough headroom. These are browser-composited motion graphics. Fully articulated footage, optional SFX and transparent video masters would require a separate production pass.
+
+## Phone controls
+
+The [public control panel](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/control/) previews all the buttons in demo mode. To send cues to OBS from the production computer or from a phone on the same network:
+
+1. Download or clone the repository onto the OBS computer. Use Node.js 22 or later.
+2. In OBS, turn on **Tools → WebSocket Server Settings** and enable authentication. Note the password. The default port is **4455**.
+3. Add an enabled Browser Source named **LevelUp FX** directly in the current Program scene. Use **1920 × 1080** and start with the [idle source URL](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/). Put it above the camera and below the scoreboard. Leave **Shutdown source when not visible** and **Refresh browser when scene becomes active** off for this source.
+4. On that computer, run this command from the downloaded repository. Enter the OBS WebSocket password when prompted.
+
+   ```sh
+   node fx/control/relay.mjs --lan
+   ```
+
+5. Open the private network link printed by the relay on your phone or the OBS computer. Choose a sport and tap a celebration. Tap the same cue again to restart it. **Clear FX** returns the source to its transparent idle page.
+
+Use the command without **--lan** to keep the controls local to the production computer. Use **--obs-port** if you changed the OBS WebSocket port. The relay talks to OBS on the same computer and sends the phone a private control link that expires when the relay stops. Keep the link private and run LAN mode only on a trusted production network. The relay does not switch scenes, alter the scoreboard, or change visibility. It changes the URL on the enabled **LevelUp FX** source. Exit the relay after the broadcast.
+
+A **Cue sent** confirmation means OBS accepted the Browser Source URL. First-frame latency still depends on media loading and the OBS computer. Check the first cue in OBS Program before going live. Manual per-source triggering via OBS Blade remains available. [OBS WebSocket protocol](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md)
 

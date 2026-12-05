@@ -6,15 +6,9 @@
 <link rel="stylesheet" href="fx.css">
 <body class="preview" data-effect="wicket">
 <main>
-<header><p>LEVELUP SPORTS · CRICKET</p><h1>Broadcast FX</h1></header>
-<nav aria-label="Celebration">
-<button type="button" data-choice="wicket" aria-pressed="true">Wicket</button>
-<button type="button" data-choice="six" aria-pressed="false">Super Six</button>
-<button type="button" data-choice="catch" aria-pressed="false">Awesome Catch</button>
-<button type="button" data-choice="win" aria-pressed="false">Congratulations on the Win</button>
-<button type="button" data-choice="run-out" aria-pressed="false">Excellent Run Out</button>
-<button type="button" data-choice="duck" aria-pressed="false">Crying Duck</button>
-</nav>
+<header><p>LEVELUP SPORTS</p><h1>Broadcast FX</h1></header>
+<div class="controls"><label>Sport <select id="sport"></select></label><a href="control/">Phone controls</a></div>
+<nav id="choices" aria-label="Celebration"></nav>
 <div class="monitor" id="monitor" data-backdrop="court">
 <canvas id="stage" width="1920" height="1080" aria-label="Celebration preview"></canvas>
 </div>
@@ -29,7 +23,9 @@
 <div class="source-link"><label for="obs-url">OBS Browser Source URL</label><input id="obs-url" type="url" readonly><button type="button" id="copy">Copy</button></div>
 <p class="status" id="status" role="status"></p>
 </main>
-<script src="engine.js?v=2" defer></script>
-<script src="preview.js" defer></script>
+<script src="catalog.js?v=3" defer></script>
+<script src="sports.js?v=3" defer></script>
+<script src="engine.js?v=3" defer></script>
+<script src="preview.js?v=3" defer></script>
 </body>
 </html>

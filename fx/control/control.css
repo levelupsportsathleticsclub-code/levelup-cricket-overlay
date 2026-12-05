@@ -1,0 +1,6 @@
+.cue-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:10px; margin:20px 0; }
+.cue-grid button { min-height:76px; background:linear-gradient(158deg,#203e71,#111d35); color:#ffe7ad; font-weight:750; font-size:clamp(16px,2.4vw,21px); }
+.cue-grid button:active { background:#f7d579; color:#141729; }
+#clear { min-height:44px; border-color:#a98754; }
+#demo { width:100%; aspect-ratio:16/9; border:1px solid #334262; background:radial-gradient(ellipse at 50% 44%,#233654,#080f20 78%); border-radius:8px; }
+#demo[hidden] { display:none; }
