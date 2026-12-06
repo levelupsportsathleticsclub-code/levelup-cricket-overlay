@@ -387,7 +387,7 @@
     const copy = enter(t, effect.titleAt, effect.titleAt + .44);
     layer(960, 687 - (1 - copy) * 34, .91 + copy * .09, copy, () => {
       plate(419, 69, copy, false);
-      title('SUPER SIX!', 0, 3, 132, 782);
+      title('VROOM! SIX', 0, 3, 132, 782);
     });
   }
 
@@ -603,7 +603,7 @@
       current = { id, art: Object.fromEntries(loaded), effect };
       // Cache typography before starting the on-air clock.
       if (id === 'wicket') titleImage('WICKET!', 190, 910);
-      if (id === 'six') { titleImage('6', 615, 560); titleImage('SUPER SIX!', 132, 782); }
+      if (id === 'six') { titleImage('6', 615, 560); titleImage('VROOM! SIX', 132, 782); }
       if (id === 'catch') titleImage('AWESOME CATCH!', 146, 1094);
       if (id === 'win') { titleImage('CONGRATULATIONS', 115, 1151); titleImage('ON THE WIN!', 87, 682); }
       if (id === 'run-out') titleImage('EXCELLENT RUN OUT!', 148, 1110);

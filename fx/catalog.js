@@ -2,11 +2,11 @@
   'use strict';
 
   const cricket = {
-    wicket: 'Wicket', six: 'Super Six', catch: 'Awesome Catch',
+    wicket: 'Wicket', six: 'Vroom! Six', catch: 'Awesome Catch',
     win: 'Congratulations on the Win', 'run-out': 'Excellent Run Out', duck: 'Crying Duck'
   };
   const newCricket = {
-    'free-hit': 'Free Hit', four: 'Four Runs', stumped: 'Stumped',
+    'free-hit': 'Free Hit', four: 'Bang! Four', stumped: 'Stumped',
     'caught-behind': 'Caught Behind', out: 'Out', fifty: 'Half-Century (50 Runs)',
     'hat-trick': 'Hat-Trick', 'hat-trick-ball': 'Hat-Trick Ball', 'all-out': 'All Out'
   };

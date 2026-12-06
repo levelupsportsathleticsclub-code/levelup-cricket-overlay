@@ -7,7 +7,7 @@
 | FX | OBS Browser Source URL | Playback |
 | --- | --- | ---: |
 | WICKET | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/wicket/ | 4.7 s |
-| SUPER SIX | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/six/ | 5.1 s |
+| Vroom! Six | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/six/ | 5.1 s |
 | AWESOME CATCH | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/catch/ | 5.7 s |
 | CONGRATULATIONS ON THE WIN | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/win/ | 6.2 s |
 | EXCELLENT RUN OUT | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/run-out/ | 5.4 s |
@@ -20,7 +20,7 @@ Use these from the Cricket tab, or add their individual links as Browser Sources
 | FX | OBS Browser Source | Playback | Cue |
 | --- | --- | ---: | --- |
 | Free Hit | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=free-hit) | 4.8 s | Announces the next delivery |
-| Four Runs | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=four) | 5.1 s | Grounded boundary |
+| Bang! Four | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=four) | 5.1 s | Grounded boundary |
 | Stumped | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=stumped) | 5.3 s | Wicketkeeper breaks the wicket |
 | Caught Behind | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=caught-behind) | 5.4 s | Bat edge into the wicketkeeper’s gloves |
 | Out | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=out) | 4.4 s | General dismissal cue |
@@ -49,7 +49,7 @@ OBS Blade controls OBS scene-item visibility. The browser page controls playback
 
 ## Artwork and playback
 
-The effects play at a 1920 × 1080 logical resolution using a self-contained 2D compositor and local alpha artwork. Wicket uses individual stump and bail motion. Super Six follows the rising ball into a metallic numeral 6. Awesome Catch stages ball flight, fielder launch, contact and freeze before the title. The win FX lifts a trophy through gold laurels, sparks and confetti. Excellent Run Out shows a batter racing the throw to the crease. For Crying Duck, trigger the effect only after a batter is dismissed on zero runs. The mascot sobs under a DUCK! / 0 RUNS banner.
+The effects play at a 1920 × 1080 logical resolution using a self-contained 2D compositor and local alpha artwork. Wicket uses individual stump and bail motion. Vroom! Six follows the rising ball into a metallic numeral 6. Awesome Catch stages ball flight, fielder launch, contact and freeze before the title. The win FX lifts a trophy through gold laurels, sparks and confetti. Excellent Run Out shows a batter racing the throw to the crease. For Crying Duck, trigger the effect only after a batter is dismissed on zero runs. The mascot sobs under a DUCK! / 0 RUNS banner.
 
 The fielder is a photo-style pose composite. Fully articulated body and hand motion, realistic camera movement, professionally rendered volumetric lighting and optional sound design would require a dedicated VFX pass. Browser playback is frame-rate independent and designed to end transparent. Reserve performance sign-off for the production OBS computer and scene.
 

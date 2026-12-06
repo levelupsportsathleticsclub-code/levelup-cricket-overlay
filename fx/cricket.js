@@ -90,7 +90,7 @@
         orbit(t,461,-.16,reveal);
         title('4',0,-17,477,485);
       });
-      lockup(effect,t,'FOUR RUNS!',622,137,845);
+      lockup(effect,t,'BANG! FOUR',622,137,845);
     }
 
     function keeperPlay(t, art, effect, caught) {
