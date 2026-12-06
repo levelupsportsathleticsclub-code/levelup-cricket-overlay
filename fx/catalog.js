@@ -5,6 +5,11 @@
     wicket: 'Wicket', six: 'Super Six', catch: 'Awesome Catch',
     win: 'Congratulations on the Win', 'run-out': 'Excellent Run Out', duck: 'Crying Duck'
   };
+  const newCricket = {
+    'free-hit': 'Free Hit', four: 'Four Runs', stumped: 'Stumped',
+    'caught-behind': 'Caught Behind', out: 'Out', fifty: 'Half-Century (50 Runs)',
+    'hat-trick': 'Hat-Trick', 'hat-trick-ball': 'Hat-Trick Ball', 'all-out': 'All Out'
+  };
   const groups = {
     volleyball: {
       name: 'Volleyball', equipment: 'volleyball',
@@ -62,7 +67,8 @@
   };
 
   const events = {};
-  for (const [id, name] of Object.entries(cricket)) events[id] = { id, name, sport: 'cricket' };
+  for (const [id, name] of Object.entries(cricket)) events[id] = { id, name, sport: 'cricket', direct: true };
+  for (const [id, name] of Object.entries(newCricket)) events[id] = { id, name, sport: 'cricket' };
   for (const [sport, group] of Object.entries(groups)) {
     for (const [slug, name, action] of group.events) {
       const id = sport + '-' + slug;
@@ -72,7 +78,7 @@
 
   function sourcePath(id) {
     if (!Object.prototype.hasOwnProperty.call(events, id)) return 'live/';
-    return events[id].sport === 'cricket' ? id + '/' : 'live/?effect=' + encodeURIComponent(id);
+    return events[id].direct ? id + '/' : 'live/?effect=' + encodeURIComponent(id);
   }
 
   window.levelUpCatalog = {

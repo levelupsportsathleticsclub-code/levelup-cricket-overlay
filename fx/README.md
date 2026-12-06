@@ -13,11 +13,28 @@
 | EXCELLENT RUN OUT | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/run-out/ | 5.4 s |
 | CRYING DUCK | https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/duck/ | 5.8 s |
 
+## More cricket cues
+
+Use these from the Cricket tab, or add their individual links as Browser Sources. The six original routes still work. The phone panel can trigger any cue from the Cricket tab with the current relay kit.
+
+| FX | OBS Browser Source | Playback | Cue |
+| --- | --- | ---: | --- |
+| Free Hit | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=free-hit) | 4.8 s | Announces the next delivery |
+| Four Runs | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=four) | 5.1 s | Grounded boundary |
+| Stumped | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=stumped) | 5.3 s | Wicketkeeper breaks the wicket |
+| Caught Behind | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=caught-behind) | 5.4 s | Bat edge into the wicketkeeper’s gloves |
+| Out | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=out) | 4.4 s | General dismissal cue |
+| Half-Century | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=fifty) | 5.8 s | An individual batter reaches 50 runs |
+| Hat-Trick | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=hat-trick) | 5.9 s | The third wicket completes the hat-trick |
+| Hat-Trick Ball | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=hat-trick-ball) | 5.0 s | Cue before the potential third wicket |
+| All Out | [Source](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/live/?effect=all-out) | 5.4 s | The batting innings ends all out |
+
+
 ## OBS Studio setup
 
-1. Add six separate Browser sources to the cricket scene. Use the URLs above, leave **Local file** off, and set **Width** to **1920** and **Height** to **1080**. Use **Fit to screen** if the scene canvas has a different resolution. Start at **30 FPS** if you enable a custom frame rate.
+1. Add each cue you want as a separate Browser Source in the cricket scene. Use the URLs above, leave **Local file** off, and set **Width** to **1920** and **Height** to **1080**. Use **Fit to screen** if the scene canvas has a different resolution. Start at **30 FPS** if you enable a custom frame rate.
 2. Put the effects above the camera and below your CricClubs scoreboard, LPCL Royal Shield wings, season badge, marquee, and other permanent graphics.
-3. Enable **Shutdown source when not visible** on each effect. Leave **Refresh browser when scene becomes active** off for show/hide triggering. Hide all six after setup.
+3. Enable **Shutdown source when not visible** on each effect. Leave **Refresh browser when scene becomes active** off for show/hide triggering. Hide each source after setup.
 4. Show one source to play it. It plays once and clears to full transparency. Hide it before playing it again. Hiding during the animation cuts it off. Play one effect at a time to avoid overlapping titles.
 
 A refresh also starts the animation again. Use refresh while off-air to rehearse or recover a cached page. [OBS Browser Source settings](https://obsproject.com/kb/browser-source)
@@ -41,7 +58,7 @@ The existing `/moments/` and `/m/` links remain available alongside Phase 1.
 
 ## Multisport library
 
-Open the [Broadcast FX library](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/) and choose a sport, then a celebration. The preview plays immediately, with playback, scrubbing, backdrop and URL copy controls. Use the copied source URL in OBS. Sport and effect links stay stable. Use the existing six Cricket Browser Source URLs with the same show/hide workflow.
+Open the [Broadcast FX library](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/) and choose a sport, then a celebration. The preview plays immediately, with playback, scrubbing, backdrop and URL copy controls. Use the copied source URL in OBS. Sport and effect links stay stable. The same show/hide workflow applies to the cricket cues.
 
 | Phase | Sport | Celebrations |
 | --- | --- | --- |
