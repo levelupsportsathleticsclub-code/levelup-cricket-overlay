@@ -149,7 +149,7 @@ const server = createServer(async (request, response) => {
           const scenes = (await call('GetSceneList')).scenes || [];
           const { currentProgramSceneName: program } = await call('GetCurrentProgramScene');
           const items = (await call('GetSceneItemList', { sceneName: program })).sceneItems || [];
-          const allowed = /(?:logo|score|scroll|ticker|brand|\\bad\\b|promo|starting|break|thank|subscribe|technical)/i;
+          const allowed = /(?:logo|score|scroll|ticker|brand|promo|starting|break|thank|subscribe|technical|(?:^|\\s)ad(?:$|\\s))/i;
           const overlays = items.filter(x => allowed.test(x.sourceName) && x.sourceName !== source)
             .map(x => ({sourceName:x.sourceName,sceneItemId:x.sceneItemId,sceneItemEnabled:x.sceneItemEnabled}));
           const stream = await call('GetStreamStatus');
@@ -175,7 +175,7 @@ const server = createServer(async (request, response) => {
           const {currentProgramSceneName:sceneName}=await call('GetCurrentProgramScene');
           const items=(await call('GetSceneItemList',{sceneName})).sceneItems||[];
           const item=items.find(x=>x.sceneItemId===id);
-          const allowed=/(?:logo|score|scroll|ticker|brand|\\bad\\b|promo|starting|break|thank|subscribe|technical)/i;
+          const allowed=/(?:logo|score|scroll|ticker|brand|promo|starting|break|thank|subscribe|technical|(?:^|\\s)ad(?:$|\\s))/i;
           if(!item || item.sourceName===source || !allowed.test(item.sourceName))throw Error('This source cannot be toggled from the dashboard.');
           await call('SetSceneItemEnabled',{sceneName,sceneItemId:id,sceneItemEnabled:enabled});
         });
