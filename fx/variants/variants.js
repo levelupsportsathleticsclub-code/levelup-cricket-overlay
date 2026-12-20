@@ -258,6 +258,7 @@
     const t=Math.min(DURATION,(now-start)/1000);
     ctx.clearRect(0,0,W,H);
     if(event==='six') { if(kind===2)animeSix(t);else premiumSix(t); }
+    else if(window.levelUpEventFX && window.levelUpEventFX(event,kind,t)) { /* event-specific sequence */ }
     else if(kind===2)anime(t);else premium(t);
     if(t<DURATION)frame=requestAnimationFrame(render);
     else {ctx.clearRect(0,0,W,H);canvas.dataset.state='finished';}
