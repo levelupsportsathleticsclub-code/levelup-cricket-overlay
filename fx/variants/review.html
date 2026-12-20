@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LevelUp Cricket FX | Kind-2 / Kind-3 Review</title><style>
+:root{color-scheme:dark;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#071324;color:#f4f9ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0a2448,#081424 45%);min-height:100vh}
+main{max-width:1120px;padding:22px;margin:auto}h1{font-size:clamp(23px,4vw,36px);margin:6px 0}
+header p{color:#afd7f7;font-size:14px}.mark{display:inline-block;background:#20466e;border:1px solid #3b75a5;border-radius:30px;font-size:12px;padding:5px 12px}
+aside{border:1px solid #315477;border-radius:12px;background:#152b46;padding:12px;margin:18px 0;font-size:14px;color:#d5e9f9}
+#buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+button{border:1px solid #4e729c;border-radius:10px;background:#17345b;color:#fff;font-size:14px;font-weight:700;min-height:57px;padding:10px;cursor:pointer}
+button:hover,button.selected{background:#177db0;border-color:#9ee8ff}
+.viewer{margin:22px 0;border:1px solid #395374;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#254366,#071121 80%)}
+iframe{border:0;width:100%;aspect-ratio:16/9;display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#current{font-size:20px;font-weight:800}a{color:#8fe4ff}
+</style></head><body><main>
+<header><span class="mark">LEVELUP · DEVELOPMENT PREVIEW ONLY</span><h1>Cricket FX Variations</h1>
+<p>All new Kind-2 / Kind-3 variants · Transparent 1920 × 1080 · No OBS connection</p></header>
+<aside>Choose an animation below. It plays once and clears. Use <b>Replay</b> to play again. Preview against this test background, then test transparency inside OBS before any production rollout. Your approved SIX versions are preserved.</aside>
+<div id="buttons" aria-label="Review animation variants"></div>
+<div class="row"><span id="current">Select an animation</span><button id="replay">↻ Replay selected FX</button></div>
+<div class="viewer"><iframe id="preview" title="FX animation review" allow="autoplay"></iframe></div>
+<p>This preview is built from the separate LevelUp FX development branch. Existing live FX sources are not changed. <a href="../control/">Existing controller demo</a></p>
+</main><script>
+const items=[['Six','six',[2,3]],['Four','four',[2,3]],['Catch','catch',[2,3]],['Bowled','bowled',[2,3]],['Hit Wicket','hit-wicket',[2]],['Run Out','run-out',[2]],['Stumped','stumped',[2]],['Caught Behind','caught-behind',[2]],['Crying Duck','duck',[2]],['Half Century','fifty',[2]]];
+const root=document.getElementById('buttons'),frame=document.getElementById('preview'),title=document.getElementById('current');
+let selected=null,serial=0;
+function play(){
+ if(!selected)return;
+ const [label,event,kind]=selected;
+ title.textContent=label+' — Kind-'+kind;
+ frame.src='./?effect='+encodeURIComponent(event)+'&kind='+kind+'&preview='+ ++serial;
+}
+for(const [label,event,kinds] of items)for(const kind of kinds){
+ const b=document.createElement('button');b.textContent=label+' · Kind-'+kind;
+ b.addEventListener('click',()=>{root.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=[label,event,kind];play()});root.append(b);
+}
+document.getElementById('replay').onclick=play;
+root.querySelector('button')?.click();
+</script></body></html>
