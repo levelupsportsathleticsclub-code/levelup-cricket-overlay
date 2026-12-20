@@ -338,11 +338,13 @@ function motion(event,k,t){
 }
 function title(event,k,t){
  const base=specs[event];
- // Catch displays one exact headline on both variants; Bowled has distinct editorial copy.
- const s=event==='bowled'
-   ? (k===2 ? {...base,a:'TIMBER!',b:'',kick:'STUMPS EXPLODE'}
-            : {...base,a:'CLEAN BOWLED!',b:'',kick:'PERFECT DELIVERY'})
-   : base;
+ // Each kind has its own headline. Catch keeps a single, subtitle-free title.
+ const variants={
+   catch: k===2 ? {a:'WHAT A GRAB!',b:'',kick:''} : {a:'SPECTACULAR CATCH',b:'',kick:''},
+   four: k===2 ? {a:'BOOM! FOUR!',b:'',kick:''} : {a:'BEAUTIFUL FOUR!',b:'',kick:''},
+   bowled: k===2 ? {a:'TIMBER!',b:'',kick:'STUMPS EXPLODE'} : {a:'CLEAN BOWLED!',b:'',kick:'PERFECT DELIVERY'}
+ };
+ const s=variants[event] ? {...base,...variants[event]} : base;
  const p=seg(t,1.76,2.25),a=hold(t,1.73,2.18,4.12,5.09);
  if(!a)return;
  g.save();g.globalAlpha*=a;g.translate(960,440);g.scale(.52+.48*p,.52+.48*p);
@@ -362,7 +364,7 @@ function title(event,k,t){
     Math.cos(ang)*550,Math.sin(ang)*320,i%2?'#64e1ff':'#ffb356',8,1);
   }
  }
- const large=event==='catch'?115:s.a.length>11?120:s.a.length>8?139:s.a.length>6?157:205;
+ const large=s.a.length>15?110:s.a.length>11?120:s.a.length>8?139:s.a.length>6?157:205;
  heading(s.a,0,s.b?-57:0,large,k===2?'#fff8f0':'#fff7d8',k===2?'#772e2e':'#122f60');
  if(s.b)heading(s.b,0,126,169,k===2?'#ffcb69':'#f5d48c');
  g.restore();
