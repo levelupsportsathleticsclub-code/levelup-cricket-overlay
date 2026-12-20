@@ -69,6 +69,26 @@
   const events = {};
   for (const [id, name] of Object.entries(cricket)) events[id] = { id, name, sport: 'cricket', direct: true };
   for (const [id, name] of Object.entries(newCricket)) events[id] = { id, name, sport: 'cricket' };
+  // Additional cricket presentations. Existing event IDs and routes are untouched.
+  // Kind-1 means the previously deployed original (where available).
+  const cricketVariants = {
+    catch: ['Awesome Catch', [2, 3]],
+    bowled: ['Bowled', [2, 3]],
+    'hit-wicket': ['Hit Wicket', [2]],
+    'run-out': ['Run Out', [2]],
+    four: ['Four', [2, 3]],
+    six: ['Six', [2, 3]],
+    stumped: ['Stumped', [2]],
+    'caught-behind': ['Caught Behind', [2]],
+    duck: ['Crying Duck', [2]],
+    fifty: ['Half Century', [2]]
+  };
+  for (const [base, [label, kinds]] of Object.entries(cricketVariants)) {
+    for (const kind of kinds) {
+      const id = base + '--kind-' + kind;
+      events[id] = { id, name: label + ' · Kind-' + kind, sport: 'cricket', base, kind };
+    }
+  }
   for (const [sport, group] of Object.entries(groups)) {
     for (const [slug, name, action] of group.events) {
       const id = sport + '-' + slug;
@@ -78,6 +98,8 @@
 
   function sourcePath(id) {
     if (!Object.prototype.hasOwnProperty.call(events, id)) return 'live/';
+    const event = events[id];
+    if (event.kind) return 'variants/?effect=' + encodeURIComponent(event.base) + '&kind=' + event.kind;
     return events[id].direct ? id + '/' : 'live/?effect=' + encodeURIComponent(id);
   }
 
