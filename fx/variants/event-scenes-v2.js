@@ -13,8 +13,8 @@ const ease=x=>{x=clamp(x);return x*x*(3-2*x)},snap=x=>1-Math.pow(1-clamp(x),3);
 const seg=(t,a,b)=>ease((t-a)/(b-a)),hold=(t,a,b,c,d)=>seg(t,a,b)*(1-seg(t,c,d));
 const specs={
  four:{a:'FOUR!',b:'',kick:'BOUNDARY',art:'cover-drive'},
- catch:{a:'AWESOME',b:'CATCH!',kick:'SPECTACULAR CATCH',art:'dive'},
- bowled:{a:'BOWLED!',b:'',kick:'STUMPS SHATTERED',art:'stumps'},
+ catch:{a:'SPECTACULAR CATCH',b:'',kick:'',art:'dive'},
+ bowled:{a:'BOWLED!',b:'',kick:'',art:'stumps'},
  'hit-wicket':{a:'HIT',b:'WICKET!',kick:'BAT STRIKES STUMPS',art:'cover-drive'},
  'run-out':{a:'RUN',b:'OUT!',kick:'DIRECT HIT',art:'lunge'},
  stumped:{a:'STUMPED!',b:'',kick:'LIGHTNING GLOVES',art:'keeper-low'},
@@ -253,7 +253,13 @@ function motion(event,k,t){
  }
 }
 function title(event,k,t){
- const s=specs[event],p=seg(t,1.76,2.25),a=hold(t,1.73,2.18,4.12,5.09);
+ const base=specs[event];
+ // Catch displays one exact headline on both variants; Bowled has distinct editorial copy.
+ const s=event==='bowled'
+   ? (k===2 ? {...base,a:'TIMBER!',b:'',kick:'STUMPS EXPLODE'}
+            : {...base,a:'CLEAN BOWLED!',b:'',kick:'PERFECT DELIVERY'})
+   : base;
+ const p=seg(t,1.76,2.25),a=hold(t,1.73,2.18,4.12,5.09);
  if(!a)return;
  g.save();g.globalAlpha*=a;g.translate(960,440);g.scale(.52+.48*p,.52+.48*p);
  if(k===3){
@@ -272,7 +278,7 @@ function title(event,k,t){
     Math.cos(ang)*550,Math.sin(ang)*320,i%2?'#64e1ff':'#ffb356',8,1);
   }
  }
- const large=s.a.length>8?139:s.a.length>6?157:205;
+ const large=event==='catch'?115:s.a.length>11?120:s.a.length>8?139:s.a.length>6?157:205;
  heading(s.a,0,s.b?-57:0,large,k===2?'#fff8f0':'#fff7d8',k===2?'#772e2e':'#122f60');
  if(s.b)heading(s.b,0,126,169,k===2?'#ffcb69':'#f5d48c');
  g.restore();
