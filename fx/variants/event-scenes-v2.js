@@ -163,67 +163,92 @@ function goldRain(t){
 }
 
 function walkingDuck(t){
- // Kind-2: animate the EXACT original production duck/sob sprites, never a substitute cartoon.
- // Walk off with a lowered head, dragging a cricket bat; tears and steps animate independently.
- const fade=hold(t,.08,.30,3.14,3.74);
- if(fade<=0)return;
- const progress=snap((t-.05)/3.12),stepTime=Math.max(0,t-.05)*10.7;
- const gait=Math.sin(stepTime), hop=Math.abs(gait)*10;
- const x=lerp(310,1015,progress),y=575+hop;
- const crying=seg(t,.58,1.04);
- const duck=assets[crying>.55?'sob':'duck'], still=assets.duck, sad=assets.sob;
- const asset=crying>.55&&sad?.ok?sad:still;
- const size=485;
- g.save();g.globalAlpha*=fade;
- // Ground shadow moves with the duck but remains transparent outside its small footprint.
- g.save();g.globalAlpha*=.16;g.fillStyle='#1c477b';
- g.beginPath();g.ellipse(x,856,180-15*Math.abs(gait),23,0,0,TAU);g.fill();g.restore();
- // Art-based character motion. Full-body sprite bows forward as the head drops.
- // Oscillating shear and sideways pitch imply alternating steps without fake replacement anatomy.
- const bow=seg(t,.27,.90);
- g.save();g.translate(x,y);g.rotate(.03*gait+.13*bow);
- g.transform(1,.025*gait,-.09*bow,1,0,0);
- if(asset?.ok){
-  const img=asset.img,w=size,h=w*img.height/img.width;
-  g.shadowColor='#3b9dda';g.shadowBlur=14;
-  g.drawImage(img,-w*.5,-h*.5,w,h);
- }else{
-  // If artwork fails to load, do not show a toy or unrelated character.
-  g.restore();g.restore();return;
+ // Walk animation built from ORIGINAL LevelUp production duck image.
+ // Body/head and BOTH feet are animated separately via source-image regions;
+ // never substitute a hand-drawn/toy duck.
+ const duck=assets.duck,cry=assets.sob;
+ const opacity=hold(t,.05,.24,3.16,3.68);
+ if(opacity<=0||!duck?.ok)return;
+ const walk=clamp((t-.06)/3.00);
+ const x=lerp(160,1230,snap(walk));
+ const pace=Math.max(0,t-.06)*10.2,cycle=Math.sin(pace);
+ const bob=Math.abs(cycle)*7,lower=snap((t-.18)/.88);
+ const width=370,scale=width/duck.img.width;
+ const sy=duck.img.height/540;
+ // The two source images were created for the same production character.
+ const sad=cry?.ok&&cry.img.width>0?cry.img:duck.img;
+ const head=cry?.ok?cry.img:duck.img;
+ const height=540*scale;
+ const floor=855;const bodyBottom=floor-91;
+ const top=bodyBottom-(419*scale)-bob;
+ g.save();g.globalAlpha*=opacity;
+ // Low contrast footprint only, with no opaque video background.
+ g.save();g.globalAlpha*=.17;g.fillStyle='#175489';
+ g.beginPath();g.ellipse(x,floor-1,150,18,0,0,TAU);g.fill();g.restore();
+ // Legs are genuinely separated and animated, not a static duck drifting sideways.
+ // Source left/right foot crops occupy the lower 120px of the production image.
+ for(const foot of [0,1]){
+  const offset=cycle*(foot===0?1:-1);
+  const lift=Math.max(0,offset)*33;
+  const footX=x+((foot===0?-88:83)*scale)+offset*31;
+  const footY=floor-(119*scale)-lift;
+  const img=duck.img;
+  const srcX=(foot===0?10:150)*img.width/310;
+  const srcWidth=145*img.width/310;
+  const srcY=417*img.height/540;
+  const srcHeight=122*img.height/540;
+  const dw=srcWidth*scale,dh=srcHeight*scale;
+  g.save();g.translate(footX,footY);g.rotate(offset*.10);
+  g.drawImage(img,srcX,srcY,srcWidth,srcHeight,-dw*.5,0,dw,dh);
+  g.restore();
  }
+ // Torso cropped above the feet; droops forward while walking.
+ const torsoSrcY=186*duck.img.height/540,torsoSrcH=248*duck.img.height/540;
+ const torsoY=top+190*scale;
+ g.save();g.translate(x,torsoY);
+ g.transform(1,.016*cycle,-.11*lower,1,0,0);
+ g.drawImage(duck.img,0,torsoSrcY,duck.img.width,torsoSrcH,
+  -width*.5,0,width,torsoSrcH*scale);
  g.restore();
- // Cricket bat carried beside the original duck, angled down to drag on the ground.
- // Handle and blade are layered together and move with its footsteps.
- g.save();g.translate(x+155,y+18);g.rotate(.06+.04*gait);
- const wood=g.createLinearGradient(13,30,72,265);
- wood.addColorStop(0,'#fff0cb');wood.addColorStop(.52,'#c99355');wood.addColorStop(1,'#81532b');
- g.strokeStyle='#72441f';g.lineWidth=5;g.lineJoin='round';g.fillStyle=wood;
- g.beginPath();g.moveTo(-8,0);g.lineTo(9,-3);g.lineTo(25,109);g.lineTo(2,112);g.closePath();g.fill();g.stroke();
- g.beginPath();g.moveTo(0,101);g.lineTo(27,97);g.lineTo(83,247);g.lineTo(70,291);
- g.lineTo(35,296);g.lineTo(20,268);g.closePath();g.fill();g.stroke();
- for(let z=0;z<5;z++)line(-4+z*2,8+z*15,13+z*2,15+z*15,'#233a55',3);
+ // Head rotates toward ground around neck: crying face from the same production asset.
+ const hw=width*.985,headSrcH=234*head.height/540;
+ const neckX=x+16,neckY=top+218*scale;
+ g.save();g.translate(neckX,neckY);
+ g.rotate(.06+.24*lower+.022*Math.sin(t*3.1));
+ g.drawImage(head,0,0,head.width,headSrcH,-hw*.52,-218*scale,hw,headSrcH*scale);
  g.restore();
- // Follow the moving duck's visible face with descending blue tear droplets.
+ // Cricket bat is carried alongside its lowered wing, blade almost scraping the floor.
+ const batX=x+150*scale+25,batY=top+324*scale;
+ g.save();g.translate(batX,batY);g.rotate(-.08+.035*cycle);
+ const wood=g.createLinearGradient(0,48,70,245);
+ wood.addColorStop(0,'#f7e2b6');wood.addColorStop(.5,'#c78e4c');wood.addColorStop(1,'#875125');
+ g.fillStyle=wood;g.strokeStyle='#614023';g.lineWidth=4;g.lineJoin='round';
+ g.beginPath();g.moveTo(-8,-6);g.lineTo(11,-9);g.lineTo(22,85);
+ g.lineTo(1,90);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(0,85);g.lineTo(29,79);g.lineTo(81,218);
+ g.lineTo(70,253);g.lineTo(33,257);g.lineTo(18,232);g.closePath();
+ g.fill();g.stroke();
+ for(let i=0;i<5;i++)line(-4+i*2,1+i*13,14+i*2,6+i*13,'#29446a',3);
+ g.restore();
+ // Tears originate near the downcast face and fall with varied timing.
+ const cryAmount=snap((t-.42)/.44);
  for(let i=0;i<7;i++){
-  const age=((t-.39+i*.17)*.84)%1.15;
-  if(age<0)continue;
-  const tx=x+45+age*27+(i%2)*13,ty=y-85+age*200+age*age*94;
-  const opacity=(1-age/1.15)*crying;
-  g.save();g.globalAlpha*=opacity;
-  g.translate(tx,ty);
-  const water=g.createLinearGradient(-12,-16,14,23);
-  water.addColorStop(0,'#eaffff');water.addColorStop(.4,'#6addff');water.addColorStop(1,'#1464c3');
-  g.fillStyle=water;g.strokeStyle='#c7f5ff';g.lineWidth=2;
-  g.beginPath();g.moveTo(0,-18);g.bezierCurveTo(10,-1,13,12,0,19);
-  g.bezierCurveTo(-13,12,-10,-1,0,-18);g.fill();g.stroke();g.restore();
+  const phase=(t*.93+i*.22)%1.35;
+  const alpha=cryAmount*(1-phase/1.35);
+  if(alpha<=0)continue;
+  const tx=neckX+45+phase*23+(i%2)*15,ty=neckY-125*scale+phase*190+phase*phase*100;
+  g.save();g.globalAlpha*=alpha;g.translate(tx,ty);
+  const watery=g.createLinearGradient(-8,-14,10,19);
+  watery.addColorStop(0,'#eafcff');watery.addColorStop(.4,'#78dcff');watery.addColorStop(1,'#237cc5');
+  g.fillStyle=watery;g.strokeStyle='#c5f4ff';g.lineWidth=1.8;
+  g.beginPath();g.moveTo(0,-13);g.bezierCurveTo(8,1,11,12,0,17);
+  g.bezierCurveTo(-11,12,-8,1,0,-13);g.fill();g.stroke();g.restore();
  }
- // Gentle motion marks; visual emphasis remains on the ORIGINAL production duck.
- const streak=hold(t,.22,.43,2.6,3.18);
- for(let i=0;i<4;i++)line(x-250-i*29,630+i*31,x-185-i*16,622+i*31,
-   i%2?'#8bdfff':'#ffd18b',3+i*.7,streak*.45);
+ // Muted walking trails are secondary to the realistic production character.
+ for(let i=0;i<4;i++)line(x-170-i*25,640+i*40,x-130-i*13,639+i*40,
+  '#73cdf7',2.5,hold(t,.2,.48,2.75,3.25)*.35);
  g.restore();
 }
-
 function motion(event,k,t){
  const a=hold(t,.02,.24,2.55,3.30);
  const cinematic=k===3;
