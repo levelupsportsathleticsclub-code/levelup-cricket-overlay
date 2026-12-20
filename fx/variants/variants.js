@@ -185,7 +185,7 @@
       ctx.shadowBlur=25;ctx.shadowColor='#efcb65';
       text('SIX',0,-30,330,'#f9e6ae','#16335b',20);
       ctx.shadowBlur=0;
-      text('OVER THE BOUNDARY',0,225,68,'#e9f7ff','#133261',8);
+
       ctx.restore();
     }
   }
