@@ -75,6 +75,120 @@
     for(let i=0;i<2;i++){ctx.save();ctx.translate(925+i*70,415-split*100);ctx.rotate(split*(i?1:-1)*1.6);ctx.fillStyle='#fce2a4';ctx.fillRect(-40,-10,80,20);ctx.restore();}
     ctx.restore();
   }
+
+  // Rebuilt six: spatial, curved flight + visible boundary crossing,
+  // with distinct anime-action and polished TV-action treatments.
+  // All layers remain transparent; there is no full-frame background.
+  const lerp=(a,b,p)=>a+(b-a)*p;
+  const arc=(p,a,b)=>Math.sin(Math.PI*p)*a+b;
+  function sceneBall(x,y,r,t,theme){
+    ctx.save();ctx.translate(x,y);ctx.rotate(t*7);
+    ctx.shadowColor=theme==='anime'?'#ff9a37':'#ffdd91';ctx.shadowBlur=r*.52;
+    const skin=ctx.createRadialGradient(-r*.35,-r*.48,r*.06,r*.16,r*.2,r*1.12);
+    skin.addColorStop(0,'#ffb7a7');skin.addColorStop(.18,'#e75e53');
+    skin.addColorStop(.56,'#a41a34');skin.addColorStop(.88,'#4b1027');skin.addColorStop(1,'#1a071b');
+    ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fillStyle=skin;ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#ffe4c0';ctx.lineWidth=Math.max(2.5,r*.065);
+    ctx.lineCap='round';
+    for(const s of [-1,1]){
+      ctx.beginPath();ctx.ellipse(s*r*.12,0,r*.63,r*.9,s*.31,1.95,4.33);ctx.stroke();
+    }
+    ctx.beginPath();ctx.ellipse(-r*.29,-r*.38,r*.22,r*.11,-.8,0,TAU);
+    ctx.fillStyle='rgba(255,255,255,.48)';ctx.fill();ctx.restore();
+  }
+  function sixFlight(t,theme){
+    const p=clamp((t-.18)/1.40), live=envelope(t,.08,.2,1.85,2.34);
+    if(live<=0)return;
+    // A rising three-dimensional ballistic path: both position and scale change.
+    const pos=u=>{
+      const x=lerp(220,1550,u)+Math.sin(u*Math.PI)*95;
+      const y=lerp(900,60,u)-Math.sin(u*Math.PI)*375;
+      const r=lerp(35,100,Math.sin(u*Math.PI*.78))*(1-.58*Math.max(0,u-.70));
+      return{x,y,r};
+    };
+    ctx.save();ctx.globalAlpha*=live;
+    // Boundary rope occupies only the lower image and fades after the crossing.
+    const rope=envelope(t,.38,.62,1.35,1.77);
+    ctx.save();ctx.globalAlpha*=rope;
+    ctx.beginPath();ctx.moveTo(130,950);ctx.bezierCurveTo(500,760,1310,885,1780,675);
+    ctx.strokeStyle=theme==='anime'?'#ffdc54':'#e4d19f';ctx.lineWidth=15;
+    ctx.shadowColor='#f8cb50';ctx.shadowBlur=24;ctx.stroke();ctx.restore();
+    // Smooth spatial trail sampled from the curved historical flight.
+    for(let j=14;j>=1;j--){
+      const u=Math.max(0,p-j*.025),pt=pos(u);
+      const op=Math.pow(1-j/16,1.7)*.65;
+      ctx.save();ctx.globalAlpha*=op;
+      glow(pt.x,pt.y,pt.r*3.3,.72,theme==='anime'?'250,80,27':'43,167,248');
+      ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r*(.55+j*.025),0,TAU);
+      ctx.fillStyle=theme==='anime'?'#ff852f':'#77d9ff';ctx.fill();
+      ctx.restore();
+    }
+    const b=pos(p);
+    glow(b.x,b.y,b.r*4,.7,theme==='anime'?'255,113,27':'34,146,255');
+    for(let k=0;k<18;k++){
+      const v=(k+1)/19,trail=pos(Math.max(0,p-v*.22));
+      const angle=Math.atan2(b.y-trail.y,b.x-trail.x);
+      const spread=(seed(k+7)-.5)*115*(1-p*.35);
+      const tx=trail.x+Math.sin(angle)*spread,ty=trail.y-Math.cos(angle)*spread;
+      line(tx,ty,tx-40-60*v,ty+25+60*v,2.5+v*3,
+        theme==='anime'?(k%2?'#ffc45e':'#51ddff'):'#86cafa',.26+v*.3);
+    }
+    sceneBall(b.x,b.y,b.r,t,theme);
+    ctx.restore();
+  }
+  function impactRing(t,theme){
+    const p=clamp((t-1.45)/.85);
+    const alpha=envelope(t,1.38,1.60,2.4,2.95);
+    ctx.save();ctx.globalAlpha*=alpha;
+    glow(960,465,780,.9,theme==='anime'?'248,94,31':'20,126,246');
+    for(let i=0;i<40;i++){
+      const a=i*TAU/40, r=95+p*(480+seed(i)*330);
+      const x=960+Math.cos(a)*r,y=445+Math.sin(a)*r*.69;
+      line(960+Math.cos(a)*r*.42,445+Math.sin(a)*r*.42*.69,x,y,
+        theme==='anime'?5+seed(i)*14:3+seed(i)*8,
+        theme==='anime'?(i%3?'#ffae42':'#8ff3ff'):(i%2?'#ffd784':'#5ad9ff'),
+        1-p*.45);
+    }
+    ctx.restore();
+  }
+  function animeSix(t){
+    const shake=envelope(t,1.42,1.54,2.12,2.28);
+    ctx.save();ctx.translate((seed(Math.floor(t*67))-.5)*25*shake,(seed(Math.floor(t*73)+3)-.5)*19*shake);
+    sixFlight(t,'anime');impactRing(t,'anime');
+    const amount=envelope(t,1.69,1.98,4.22,4.86);
+    if(amount>0){
+      ctx.save();ctx.globalAlpha*=amount;
+      const scale=.50+ease((t-1.69)/.4)*.5;
+      ctx.translate(960,458);ctx.scale(scale,scale);
+      ctx.shadowColor='#f06b18';ctx.shadowBlur=40;
+      text('6',0,-35,560,'#fff8e4','#b83719',30);
+      ctx.shadowBlur=18;ctx.shadowColor='#1ecfff';
+      text('S U P E R   S I X',0,340,96,'#b8f9ff','#07265b',13);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function premiumSix(t){
+    sixFlight(t,'premium');impactRing(t,'premium');
+    const amount=envelope(t,1.67,1.98,4.34,5.02);
+    if(amount>0){
+      ctx.save();ctx.globalAlpha*=amount;
+      // Stadium-broadcast gold arcs, following (not replacing) the ball motion.
+      const p=ease((t-1.58)/.8);
+      for(let i=0;i<3;i++){
+        ctx.beginPath();ctx.ellipse(960,430,230+i*125*p,180+i*91*p,0,-.9+t*.13,2.8+t*.13);
+        ctx.lineWidth=5-i;ctx.strokeStyle=i%2?'#66d9fb':'#e7c47b';ctx.shadowBlur=13;
+        ctx.shadowColor='#fbd980';ctx.stroke();
+      }
+      const scale=.73+ease((t-1.62)/.50)*.27;
+      ctx.translate(960,450);ctx.scale(scale,scale);
+      ctx.shadowBlur=25;ctx.shadowColor='#efcb65';
+      text('SIX',0,-30,330,'#f9e6ae','#16335b',20);
+      ctx.shadowBlur=0;
+      text('OVER THE BOUNDARY',0,225,68,'#e9f7ff','#133261',8);
+      ctx.restore();
+    }
+  }
   function anime(t) {
     const buildup=envelope(t,0,.2,3.9,4.65);
     glow(960,435,850,buildup,'14,93,255');
@@ -143,7 +257,8 @@
     if(start===undefined)start=now;
     const t=Math.min(DURATION,(now-start)/1000);
     ctx.clearRect(0,0,W,H);
-    if(kind===2)anime(t);else premium(t);
+    if(event==='six') { if(kind===2)animeSix(t);else premiumSix(t); }
+    else if(kind===2)anime(t);else premium(t);
     if(t<DURATION)frame=requestAnimationFrame(render);
     else {ctx.clearRect(0,0,W,H);canvas.dataset.state='finished';}
   }
