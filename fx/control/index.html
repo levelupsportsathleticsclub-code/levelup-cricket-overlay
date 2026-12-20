@@ -1,24 +1,27 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LevelUp Broadcast FX | Phone Controls</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LevelUp Broadcast Studio | FX Control</title>
 <link rel="stylesheet" href="../fx.css">
-<link rel="stylesheet" href="control.css">
+<link rel="stylesheet" href="control.css?v=8">
+</head>
 <body class="preview">
 <main>
-<header><p>LEVELUP SPORTS</p><h1>Phone controls</h1></header>
-<p id="connection" class="status" role="status">Demo mode. Tap a celebration to preview it.</p>
-<div class="controls">
+<header><p>LEVELUP SPORTS & ATHLETICS CLUB</p><h1>Broadcast FX Control</h1></header>
+<p id="connection" class="status" role="status">Loading FX controls…</p>
+<div class="fx-toolbar">
 <label for="control-sport">Sport <select id="control-sport"></select></label>
-<button id="clear" type="button">Clear FX</button>
-<a href="../">Preview library</a>
-<a href="https://github.com/levelupsportsathleticsclub-code/levelup-cricket-overlay/blob/main/fx/README.md#phone-controls">OBS setup</a>
+<button id="clear" type="button">✕ Clear FX</button>
+<a href="../">FX Library</a>
+<a href="../variants/review.html">Cricket FX Review</a>
 </div>
-<div id="cues" class="cue-grid" aria-label="Celebrations"></div>
-<iframe id="demo" title="Celebration preview" hidden></iframe>
+<nav id="fx-categories" class="fx-category-tabs" aria-label="Cricket FX categories"></nav>
+<div id="cues" class="cue-grid" aria-label="FX cues"></div>
+<iframe id="demo" title="Off-air FX preview" hidden></iframe>
 </main>
-<script src="../catalog.js?v=5" defer></script>
-<script src="control.js?v=3" defer></script>
+<script src="../catalog.js?v=8" defer></script>
+<script src="control.js?v=8" defer></script>
 </body>
 </html>
