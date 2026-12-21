@@ -1,6 +1,22 @@
-.cue-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:10px; margin:20px 0; }
-.cue-grid button { min-height:76px; background:linear-gradient(158deg,#203e71,#111d35); color:#ffe7ad; font-weight:750; font-size:clamp(16px,2.4vw,21px); }
-.cue-grid button:active { background:#f7d579; color:#141729; }
-#clear { min-height:44px; border-color:#a98754; }
-#demo { width:100%; aspect-ratio:16/9; border:1px solid #334262; background:radial-gradient(ellipse at 50% 44%,#233654,#080f20 78%); border-radius:8px; }
-#demo[hidden] { display:none; }
+/* LevelUp FX control board: accessible and responsive on phone, tablet and laptop. */
+.fx-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.fx-toolbar label{font-weight:750}
+.fx-toolbar select{min-height:48px;padding:9px 15px;border-radius:10px}
+.fx-category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.fx-tab{min-height:58px;padding:12px 6px;border:1px solid #456c96;border-radius:12px;background:#162c4e;color:#e6f7ff;font-weight:800;font-size:clamp(14px,2.2vw,20px);cursor:pointer}
+.fx-tab[aria-pressed="true"]{background:linear-gradient(135deg,#1a6baf,#123f77);color:#fff1c7;border:2px solid #ffce70;box-shadow:0 0 18px #2eb2ff40}
+.fx-category-tabs[hidden]{display:none}
+.cue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:15px;margin:12px 0 22px}
+.fx-card{border:1px solid #3f648e;border-radius:14px;background:linear-gradient(155deg,#172e50,#101a30);padding:16px;min-width:0}
+.fx-card h3{margin:0 0 12px;color:#fff4ce;font-size:clamp(18px,2.4vw,23px);line-height:1.2}
+.fx-variants{display:grid;gap:8px}
+.fx-variants button{background:#234878;color:#f7fdff;border:1px solid #5185b8;border-radius:10px;min-height:51px;text-align:left;padding:11px 15px;font-size:16px;font-weight:750;cursor:pointer}
+.fx-variants button[data-kind="2"]{border-left:5px solid #ff9748}
+.fx-variants button[data-kind="3"]{border-left:5px solid #65dafa}
+.fx-variants button:active{background:#d6edff;color:#102c49}
+.fx-variants button:disabled{opacity:.55;cursor:wait}
+#clear{min-height:50px;background:#69332f;color:#fff7f0;border:2px solid #e4a9a2;border-radius:10px;font-weight:800;padding:10px 20px}
+#demo{width:100%;aspect-ratio:16/9;border:1px solid #334262;background:radial-gradient(ellipse at 50% 44%,#233654,#080f20 78%);border-radius:10px}
+#demo[hidden]{display:none}
+@media(max-width:620px){.fx-category-tabs{gap:5px}.fx-tab{min-height:54px;padding:7px 3px;font-size:13px}.cue-grid{grid-template-columns:1fr 1fr;gap:8px}.fx-card{padding:11px}.fx-card h3{font-size:17px}.fx-variants button{font-size:13px;min-height:46px;padding:8px 7px}}
+@media(max-width:410px){.cue-grid{grid-template-columns:1fr}.fx-tab{font-size:12px}}
