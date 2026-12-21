@@ -70,6 +70,32 @@ Open the [Broadcast FX library](https://levelupsportsathleticsclub-code.github.i
 
 These effects use separate ball and equipment trajectories, realistic action cutouts, and LevelUp's sapphire, cyan and gold titles. Playback is transparent, silent and frame-rate independent. For a 60 FPS production scene, use 60 FPS on the Browser Source if the OBS workstation has enough headroom. These are browser-composited motion graphics. Fully articulated footage, optional SFX and transparent video masters would require a separate production pass.
 
+## Organized FX control board (Runs | Wickets | Celebrations | Generic)
+
+The phone/tablet/laptop control page is `/fx/control/`. Choose **Cricket** from the sport selector and then one of the four categories:
+
+| Category | Cues |
+| --- | --- |
+| **Runs** | Four, Six, Half Century |
+| **Wickets** | Wicket/Bowled, Catch, Run Out, Stumped, Caught Behind, Hit Wicket, Crying Duck, Out, All Out |
+| **Celebrations** | Congratulations on the Win, Hat-Trick |
+| **Generic** | Free Hit, Hat-Trick Ball |
+
+Every event card shows the supported **Kind-1 (original)**, **Kind-2 (anime)** and **Kind-3 (broadcast)** choices. Only implemented choices are displayed. The original `wicket` animation is reused as Kind-1 for the Bowled card; this does **not** modify or remove the original separate Wicket cue. The other five sports remain selectable with their existing cues.
+
+**Important operating distinction:** GitHub Pages hosts the animation webpages. The private LAN relay reads `fx/catalog.js` **from the local folder on the OBS computer**. After updating production on GitHub, the OBS computer must also replace/update its local LevelUp FX repository and **restart** `node fx/control/relay.mjs --lan`; otherwise the local relay may reject new variant IDs even if the public controller buttons have updated.
+
+Production checklist:
+
+1. Keep the existing OBS Browser Source named **LevelUp FX** active in Program; 1920×1080. The FX should remain below the CricClubs scoreboard/permanent branding and above the camera.
+2. Take a backup of the current production LevelUp FX folder. Update or extract the latest **LevelUp repository `main`** into a separate folder (not PlayAllWays) and use it for the relay after checking its contents.
+3. Start OBS and confirm the WebSocket server/password. Start the relay from the updated folder using your existing password handling. Do not expose the password or the printed private token publicly.
+4. Open the **fresh private LAN control URL printed by the relay** on your phone. Use Runs → Six → Kind-2, then Wickets → Catch → Kind-3, and test **Clear FX**. Verify output in OBS Preview/Program **off-air** before a match.
+5. Check that the new FX pages load from GitHub Pages; wait for deployment if necessary. Run `Kind-1` to confirm original cues still work. Confirm the display clears after each cue. Never assume a successful relay API response guarantees visible animation.
+6. If any cue fails, switch back to the backup production folder and restart the prior relay; do not alter the OBS scene collection.
+
+The review gallery `/fx/variants/review.html` is a public off-air preview. Its buttons do **not** directly control OBS. The production phone board does, but only with a valid LAN relay token.
+
 ## Phone controls
 
 The [public control panel](https://levelupsportsathleticsclub-code.github.io/levelup-cricket-overlay/fx/control/) previews all the buttons in demo mode. To send cues to OBS from the production computer or from a phone on the same network:
